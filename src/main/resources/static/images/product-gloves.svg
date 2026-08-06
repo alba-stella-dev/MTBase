@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bgGrad2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2e3440"/>
+      <stop offset="100%" stop-color="#1f242e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bgGrad2)"/>
+  <g fill="#343b48" stroke="#4f9eff" stroke-width="10">
+    <path d="M380 620 C360 620 345 600 345 575 L345 470 C345 450 360 435 380 435 C400 435 415 450 415 470 L415 560"/>
+    <path d="M415 470 L415 400 C415 380 430 365 450 365 C470 365 485 380 485 400 L485 560"/>
+    <path d="M485 400 L485 360 C485 340 500 325 520 325 C540 325 555 340 555 360 L555 560"/>
+    <path d="M555 410 L555 380 C555 360 570 345 590 345 C610 345 625 360 625 380 L625 580"/>
+    <path d="M625 470 C660 460 690 480 695 520 L700 650 C705 720 660 780 590 790 L460 790 C400 790 360 750 350 690 L345 620"/>
+  </g>
+  <text x="512" y="900" text-anchor="middle" fill="#a3acb9" font-family="Arial, sans-serif" font-size="28" letter-spacing="4">GRIP PRO GLOVES</text>
+</svg>

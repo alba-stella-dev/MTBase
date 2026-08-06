@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="color-scheme" content="dark" />
+        <meta name="theme-color" content="#1f242e" />
+        <title>Вход — MTBase</title>
+        <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+        <link rel="stylesheet" href="/css/main.css" />
+    </head>
+    <body>
+        <div class="auth-page">
+            <div class="auth-page__visual">
+                <img
+                    src="/images/hero-downhill.png"
+                    alt="Райдер на даунхилл-трассе"
+                />
+                <div class="auth-page__visual-overlay"></div>
+                <div class="auth-page__visual-text">
+                    <p>
+                        Скорость начинается<span style="color: var(--primary)">
+                            здесь</span
+                        >
+                    </p>
+                    <p>
+                        Аккаунт открывает доступ к истории заказов, избранному и
+                        закрытым распродажам.
+                    </p>
+                </div>
+            </div>
+
+            <div class="auth-page__form-side">
+                <a href="/index" class="logo">
+                    <span class="logo__mark" id="auth-logo-icon"></span>
+                    <span class="logo__text">MTBase</span>
+                </a>
+
+                <div class="auth-page__center">
+                    <div class="auth-card">
+                        <h1>С возвращением</h1>
+                        <p class="auth-card__subtitle">
+                            Войдите, чтобы продолжить
+                        </p>
+
+                        <form class="auth-form" id="login-form">
+                            <!--   name = email   -->
+                            <div class="field">
+                                <label class="label" for="email">Email</label>
+                                <input
+                                    id="email"
+                                    name="email"
+                                    type="email"
+                                    required
+                                    placeholder="rider@example.com"
+                                    class="input"
+                                />
+                            </div>
+
+                            <div class="field">
+                                <div class="auth-form__row-between">
+                                    <label class="label" for="password"
+                                        >Пароль</label
+                                    >
+                                    <button
+                                        type="button"
+                                        class="auth-form__forgot"
+                                    >
+                                        Забыли пароль?
+                                    </button>
+                                </div>
+
+                                <!--   name = password   -->
+                                <div class="input-wrap">
+                                    <input
+                                        id="password"
+                                        name="password"
+                                        type="password"
+                                        required
+                                        placeholder="••••••••"
+                                        class="input"
+                                    />
+                                </div>
+                            </div>
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary btn-lg"
+                                style="margin-top: 0.5rem"
+                                id="login-submit"
+                            >
+                                <span id="login-spinner" hidden></span>
+                                <span id="login-submit-text">Войти</span>
+                            </button>
+
+                            <p class="auth-form__footer-text">
+                                Нет аккаунта?
+                                <a href="/register">Зарегистрироваться</a>
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="/js/icons.js"></script>
+        <script src="/js/toast.js"></script>
+        <script src="/js/auth.js"></script>
+    </body>
+</html>

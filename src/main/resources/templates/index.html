@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="color-scheme" content="dark" />
+        <meta name="theme-color" content="#1f242e" />
+        <title>MTBase — Даунхилл маунтбайк: магазин и комьюнити</title>
+        <meta
+            name="description"
+            content="РАЙДЕР — всё для скоростного спуска на горном велосипеде: байки, экипировка, защита и трассы. Магазин снаряжения для даунхилла."
+        />
+        <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+        <link rel="stylesheet" href="/css/main.css" />
+    </head>
+    <body>
+        <div class="page">
+            <header id="site-header" class="site-header"></header>
+
+            <main>
+                <!-- ===== Hero ===== -->
+                <section class="hero">
+                    <img
+                        src="/images/hero-downhill.png"
+                        alt="Райдер в прыжке на даунхилл-трассе на закате"
+                        class="hero__bg"
+                    />
+                    <div class="hero__overlay-1"></div>
+                    <div class="hero__overlay-2"></div>
+
+                    <div class="container hero__content">
+                        <span class="hero__pill"
+                            >Сезон 2026 — снаряжение в наличии</span
+                        >
+                        <h1 class="hero__title">
+                            Покори<span
+                                class="text-primary text-glow"
+                                style="color: var(--primary)"
+                            >
+                                спуск</span
+                            ><br />
+                            на полной скорости
+                        </h1>
+                        <p class="hero__desc">
+                            Байки, защита и экипировка для даунхилла. Всё, что
+                            нужно, чтобы атаковать трассу уверенно — от первого
+                            старта до подиума.
+                        </p>
+                        <div class="hero__actions">
+                            <a href="/shop" class="btn btn-primary btn-lg">
+                                В магазин <span id="hero-arrow"></span>
+                            </a>
+                            <a href="#trails" class="btn btn-outline btn-lg"
+                                >Смотреть трассы</a
+                            >
+                        </div>
+
+                        <dl class="hero__stats">
+                            <div class="hero__stat">
+                                <dt>200мм</dt>
+                                <dd>ход подвески</dd>
+                            </div>
+                            <div class="hero__stat">
+                                <dt>12+</dt>
+                                <dd>мировых брендов</dd>
+                            </div>
+                            <div class="hero__stat">
+                                <dt>24ч</dt>
+                                <dd>доставка по городу</dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <span class="hero__scroll" id="hero-scroll-icon"></span>
+                </section>
+
+                <!-- ===== Категории ===== -->
+                <section class="container section">
+                    <div class="section-head">
+                        <span class="section-eyebrow">Категории</span>
+                        <h2 class="section-title">
+                            Экипируйся с головы до колёс
+                        </h2>
+                    </div>
+                    <div class="categories-grid" id="categories-grid"></div>
+                </section>
+
+                <!-- ===== Топ продаж ===== -->
+                <section class="container section">
+                    <div class="section-head section-head--row">
+                        <div>
+                            <span class="section-eyebrow">Топ продаж</span>
+                            <h2 class="section-title">Выбор райдеров</h2>
+                        </div>
+                        <a href="/shop" class="btn btn-outline">
+                            Весь магазин <span id="featured-arrow"></span>
+                        </a>
+                    </div>
+                    <div class="products-grid" id="featured-grid"></div>
+                </section>
+
+                <!-- ===== Трассы ===== -->
+                <section id="trails" class="trails-section section">
+                    <div class="container">
+                        <div class="section-head">
+                            <span class="section-eyebrow">Трассы</span>
+                            <h2 class="section-title">
+                                Куда поехать в этом сезоне
+                            </h2>
+                        </div>
+                        <div class="trails-grid" id="trails-grid"></div>
+                    </div>
+                </section>
+
+                <!-- ===== Комьюнити ===== -->
+                <section id="community" class="container section">
+                    <div class="community-panel">
+                        <div class="community-panel__glow"></div>
+                        <div class="community-panel__content">
+                            <h2>Вступай в комьюнити райдеров</h2>
+                            <p>
+                                Гайды для новичков, разборы трасс, совместные
+                                катки и ранний доступ к распродажам. Подпишись —
+                                и будь в курсе.
+                            </p>
+                            <form class="community-form" id="subscribe-form">
+                                <input
+                                    type="email"
+                                    required
+                                    placeholder="Ваш email"
+                                    aria-label="Email для подписки"
+                                    class="input"
+                                />
+                                <button
+                                    type="submit"
+                                    class="btn btn-primary btn-lg"
+                                >
+                                    Подписаться
+                                    <span id="subscribe-arrow"></span>
+                                </button>
+                            </form>
+                            <p class="community-panel__login">
+                                Уже с нами?
+                                <a href="/login">Войти в аккаунт</a>
+                            </p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <footer id="site-footer" class="site-footer"></footer>
+        </div>
+
+        <script src="/js/icons.js"></script>
+        <script src="/js/products.js"></script>
+        <script src="/js/toast.js"></script>
+        <script src="/js/cart.js"></script>
+        <script src="/js/layout.js"></script>
+        <script src="/js/product-card.js"></script>
+        <script src="/js/home.js"></script>
+    </body>
+</html>

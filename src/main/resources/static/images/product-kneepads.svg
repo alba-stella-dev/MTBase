@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bgGrad3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2e3440"/>
+      <stop offset="100%" stop-color="#1f242e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bgGrad3)"/>
+  <g>
+    <path d="M380 250 C380 230 400 220 430 220 L590 220 C620 220 640 230 640 250 L660 460 C720 480 750 530 740 600 L710 780 C700 830 660 860 600 860 L420 860 C360 860 320 830 310 780 L280 600 C270 530 300 480 360 460 Z"
+          fill="#343b48" stroke="#4f9eff" stroke-width="10"/>
+    <ellipse cx="510" cy="560" rx="120" ry="130" fill="#1f242e" stroke="#4f9eff" stroke-width="8"/>
+    <path d="M420 470 L600 470" stroke="#4f9eff" stroke-width="6" opacity="0.5"/>
+    <path d="M410 650 L610 650" stroke="#4f9eff" stroke-width="6" opacity="0.5"/>
+  </g>
+  <text x="512" y="940" text-anchor="middle" fill="#a3acb9" font-family="Arial, sans-serif" font-size="28" letter-spacing="4">ARMOR KNEE PADS</text>
+</svg>

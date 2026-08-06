@@ -1,0 +1,16 @@
+/* ============================================
+   РАЙДЕР — главный файл стилей
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@import 'variables.css';
+@import 'base.css';
+@import 'components.css';
+@import 'header.css';
+@import 'footer.css';
+@import 'home.css';
+@import 'shop.css';
+@import 'cart.css';
+@import 'auth.css';
+@import 'toast.css';
