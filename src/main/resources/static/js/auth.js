@@ -51,7 +51,7 @@ function bindRegisterForm() {
         })
             .then((responce) => {
                 if (!responce.ok) {
-                    
+                    httpStatusHandler(responce.status)
                     throw new Error(`http request fail ${responce.status}`);
                 }
                 console.log("responce is ok");
@@ -134,6 +134,11 @@ const verification = (email) => {
             code += data.get(baseCodeName + idCodeNumbers);
         }
 
+        const verification = {
+            email: email,
+            code: code
+        }
+
         fetch("/RegUsers/verificationCode", {
             method: "POST",
             headers: {
@@ -157,29 +162,37 @@ const verification = (email) => {
             });
     });
 };
-
+//============================================================================================
+//============================================================================================
+//============================================================================================
 const httpStatusHandler = (code) => {
+    
     const textForErrors = document.getElementById("text_Error");
-    defaultTextAndColor = () => {
-        textForErrors.value = "Присоединяйтесь к комьюнити райдеров";
+    
+    const defaultTextAndColor = () => {
+        textForErrors.textContent = "Присоединяйтесь к комьюнити райдеров";
         textForErrors.style.color = "#a3acb9";
     }
-    writeErrorMessage = (message) => {
-        textForErrors.value = message;
+    
+    const writeErrorMessage = (message) => {
+        textForErrors.textContent = message;
         textForErrors.style.color = "rgb(217, 51, 51)";
     }
+    
     switch (code) {
         case 429:
             writeErrorMessage("Пожалуйста повторите попытку через 15 минут")
-            setTimeout(defaultTextAndColor(), 30000);
+            setTimeout(defaultTextAndColor, 30000);
             break;
         case 409:
             writeErrorMessage("Такой пользователь уже существует");
-            setTimeout(defaultTextAndColor(), 30000);
+            setTimeout(defaultTextAndColor, 30000);
             break;
     }
 }
-
+//============================================================================================
+//============================================================================================
+//============================================================================================
 const hasSpecialChar = (word) => {
     const specialSymbols = ["!", "#", "@", "$", "%", "&"];
     return word.split("").some((char) => specialSymbols.includes(char));

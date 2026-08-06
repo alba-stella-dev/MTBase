@@ -15,7 +15,7 @@ public class DeleteInactiveUsers {
     }
 
     @Transactional
-    @Scheduled(fixedRate = 900000)
+    @Scheduled(fixedRate = 600000)
     public void cleanDatabase () {
         System.out.println("Clean database");
         repository.deleteAllUsersWithStatusInactiveAndCreatedAtMoreThan15MinutesAgo();
