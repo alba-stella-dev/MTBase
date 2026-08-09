@@ -166,19 +166,19 @@ const verification = (email) => {
 //============================================================================================
 //============================================================================================
 const httpStatusHandler = (code) => {
-    
+
     const textForErrors = document.getElementById("text_Error");
-    
+
     const defaultTextAndColor = () => {
         textForErrors.textContent = "Присоединяйтесь к комьюнити райдеров";
         textForErrors.style.color = "#a3acb9";
     }
-    
+
     const writeErrorMessage = (message) => {
         textForErrors.textContent = message;
         textForErrors.style.color = "rgb(217, 51, 51)";
     }
-    
+
     switch (code) {
         case 429:
             writeErrorMessage("Пожалуйста повторите попытку через 15 минут")

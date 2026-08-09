@@ -11,7 +11,7 @@ import javax.crypto.SecretKey;
 import java.util.Date;
 
 @Service
-public class CreatorJwtService {
+public class JwtService {
     @Value("${jwt.secret}")
     private String secretKey;
     private SecretKey key;
@@ -25,6 +25,20 @@ public class CreatorJwtService {
 
         long nowMillis = System.currentTimeMillis();
         long expMillis = nowMillis + 900000;
+
+        return Jwts.builder()
+                .subject(String.valueOf(userId))
+                .claim("role", role.name())
+                .issuer("StellaServer")
+                .issuedAt(new Date(nowMillis))
+                .expiration(new Date(expMillis))
+                .signWith(key)
+                .compact();
+    }
+
+    public String createRefreshToken (long userId, Roles role) {
+        long nowMillis = System.currentTimeMillis();
+        long expMillis = nowMillis + 86400000;
 
         return Jwts.builder()
                 .subject(String.valueOf(userId))

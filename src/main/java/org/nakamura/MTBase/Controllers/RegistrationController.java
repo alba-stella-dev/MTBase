@@ -2,7 +2,7 @@ package org.nakamura.MTBase.Controllers;
 
 import org.nakamura.MTBase.Model.UserModel;
 import org.nakamura.MTBase.Model.VerificationDataModel;
-import org.nakamura.MTBase.Services.CreatorJwtService;
+import org.nakamura.MTBase.Services.JwtService;
 import org.nakamura.MTBase.Services.RegistrationService;
 import org.nakamura.MTBase.Services.VerificationService;
 import org.nakamura.MTBase.dto.UserDto;
@@ -21,16 +21,16 @@ public class RegistrationController {
 
     private final RegistrationService registrationService;
     private final VerificationService verificationService;
-    private final CreatorJwtService creatorJwtService;
+    private final JwtService jwtService;
 
     @Autowired
     public RegistrationController(RegistrationService registrationService,
                                   VerificationService verificationService,
-                                  CreatorJwtService creatorJwtService)
+                                  JwtService jwtService)
     {
         this.registrationService = registrationService;
         this.verificationService = verificationService;
-        this.creatorJwtService = creatorJwtService;
+        this.jwtService = jwtService;
     }
 
     @PostMapping("/RegUsers")
@@ -39,17 +39,28 @@ public class RegistrationController {
         if (user.getId() == null || user.getEmail() == null || user.getRole() == null) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Server Error");
         }
-        String token = creatorJwtService.createAccessToken(user.getId(), user.getRole());
-        ResponseCookie cookie = ResponseCookie.from("acces_token", token)
+        String accessToken = jwtService.createAccessToken(user.getId(), user.getRole());
+        String refreshToken = jwtService.createRefreshToken(user.getId(), user.getRole());
+        ResponseCookie cookieAccess = ResponseCookie.from("access_token", accessToken)
                 .httpOnly(true)
                 .secure(false)
                 .path("/")
                 .maxAge(Duration.ofMinutes(15))
                 .sameSite("Strict")
                 .build();
-        System.out.println(token);
+        ResponseCookie cookieRefresh = ResponseCookie.from("refresh_token", refreshToken)
+                .httpOnly(true)
+                .secure(false)
+                .path("/")
+                .maxAge(Duration.ofDays(1))
+                .sameSite("Strict")
+                .build();
+
+        System.out.println("access token: " + accessToken + "\n" +
+                           "refresh token: " + refreshToken);
+
         return ResponseEntity.ok()
-                .header(HttpHeaders.SET_COOKIE, cookie.toString())
+                .header(HttpHeaders.SET_COOKIE, cookieAccess.toString(), cookieRefresh.toString())
                 .body(user);
     }
 
