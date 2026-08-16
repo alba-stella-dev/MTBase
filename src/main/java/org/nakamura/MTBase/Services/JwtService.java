@@ -49,4 +49,12 @@ public class JwtService {
                 .signWith(key)
                 .compact();
     }
+
+    public void updateAccessToken (String refreshToken) {
+        Jwts.parser()
+                .verifyWith(key)
+                .build()
+                .parseSignedClaims(refreshToken);
+
+    }
 }

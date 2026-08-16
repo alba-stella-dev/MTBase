@@ -16,7 +16,6 @@ import org.springframework.web.bind.annotation.*;
 import java.time.Duration;
 
 @RestController
-//@CrossOrigin(origins = "*")
 public class RegistrationController {
 
     private final RegistrationService registrationService;
@@ -36,25 +35,16 @@ public class RegistrationController {
     @PostMapping("/RegUsers")
     public ResponseEntity<?> getUsersData(@RequestBody UserModel userData) {
         UserDto user = registrationService.processRegistration(userData);
+
         if (user.getId() == null || user.getEmail() == null || user.getRole() == null) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Server Error");
         }
+
         String accessToken = jwtService.createAccessToken(user.getId(), user.getRole());
         String refreshToken = jwtService.createRefreshToken(user.getId(), user.getRole());
-        ResponseCookie cookieAccess = ResponseCookie.from("access_token", accessToken)
-                .httpOnly(true)
-                .secure(false)
-                .path("/")
-                .maxAge(Duration.ofMinutes(15))
-                .sameSite("Strict")
-                .build();
-        ResponseCookie cookieRefresh = ResponseCookie.from("refresh_token", refreshToken)
-                .httpOnly(true)
-                .secure(false)
-                .path("/")
-                .maxAge(Duration.ofDays(1))
-                .sameSite("Strict")
-                .build();
+
+        ResponseCookie cookieAccess = tokenForCookie(Duration.ofMinutes(15),accessToken, "accessToken");
+        ResponseCookie cookieRefresh = tokenForCookie(Duration.ofDays(1),refreshToken, "refreshToken");
 
         System.out.println("access token: " + accessToken + "\n" +
                            "refresh token: " + refreshToken);
@@ -71,5 +61,15 @@ public class RegistrationController {
         } else {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Invalid or expired verification code");
         }
+    }
+
+    private ResponseCookie tokenForCookie (Duration duration, String token, String name) {
+        return ResponseCookie.from(name, token)
+                .httpOnly(true)
+                .secure(false)
+                .path("/")
+                .maxAge(duration)
+                .sameSite("Strict")
+                .build();
     }
 }
