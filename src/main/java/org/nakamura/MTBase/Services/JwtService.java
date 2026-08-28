@@ -1,10 +1,12 @@
 package org.nakamura.MTBase.Services;
 
-import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.*;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import jakarta.annotation.PostConstruct;
 import org.nakamura.MTBase.Enums.Roles;
+import org.nakamura.MTBase.Exceptions.TokenExpired;
+import org.nakamura.MTBase.Exceptions.TokenIsNotValid;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import javax.crypto.SecretKey;
@@ -56,5 +58,36 @@ public class JwtService {
                 .build()
                 .parseSignedClaims(refreshToken);
 
+    }
+
+    public boolean isValidToken (String token) {
+        boolean valid = false;
+        try {
+            Jwts.parser()
+                    .verifyWith(key)
+                    .build()
+                    .parseSignedClaims(token);
+
+            valid = true;
+        } catch (ExpiredJwtException expiredJwtException) {
+            throw new TokenExpired("token expired");
+        } catch (JwtException errors) {
+            throw new TokenIsNotValid("token is not valid");
+        }
+        return valid;
+    }
+
+    public Claims extractClaimPayload (String token) {
+        try {
+            Jws<Claims> claims = Jwts.parser()
+                    .verifyWith(key)
+                    .build()
+                    .parseSignedClaims(token);
+            return claims.getPayload();
+        } catch (ExpiredJwtException expiredJwtException) {
+            throw new TokenExpired("token expired");
+        } catch (JwtException errors) {
+            throw new TokenIsNotValid("token is not valid");
+        }
     }
 }
