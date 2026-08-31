@@ -11,11 +11,17 @@ public class MailSenderService {
     private final JavaMailSender mailSender;
 
     public void send (String to, String subject, String body) {
-        SimpleMailMessage mailMessage = new SimpleMailMessage();
-        mailMessage.setTo(to);
-        mailMessage.setSubject(subject);
-        mailMessage.setText(body);
-
-        mailSender.send(mailMessage);
+        Thread thread = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                SimpleMailMessage mailMessage = new SimpleMailMessage();
+                mailMessage.setTo(to);
+                mailMessage.setSubject(subject);
+                mailMessage.setText(body);
+                System.out.println("Send email with code to " + to);
+                mailSender.send(mailMessage);
+            }
+        });
+        thread.start();
     }
 }

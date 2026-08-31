@@ -1,6 +1,5 @@
 package org.nakamura.MTBase.Repository;
 
-import jakarta.transaction.Transactional;
 import org.nakamura.MTBase.Enums.Roles;
 import org.nakamura.MTBase.Enums.Status;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -13,6 +12,7 @@ import org.nakamura.MTBase.Entities.UserEntity;
 
 @Repository
 public interface MainRepository extends JpaRepository<UserEntity, Long> {
+    Optional<UserEntity> findById(Long id);
     Optional<UserEntity> findByEmail(String email);
     List<UserEntity> findAllByRole(Roles role);
     List<UserEntity> findAllByStatus(Status status);

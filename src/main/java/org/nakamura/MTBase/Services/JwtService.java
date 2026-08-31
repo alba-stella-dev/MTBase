@@ -61,20 +61,20 @@ public class JwtService {
     }
 
     public boolean isValidToken (String token) {
-        boolean valid = false;
         try {
             Jwts.parser()
                     .verifyWith(key)
                     .build()
                     .parseSignedClaims(token);
 
-            valid = true;
+            return true;
         } catch (ExpiredJwtException expiredJwtException) {
             throw new TokenExpired("token expired");
         } catch (JwtException errors) {
             throw new TokenIsNotValid("token is not valid");
+        } catch (IllegalArgumentException e) {
+            throw new TokenIsNotValid("Token is null");
         }
-        return valid;
     }
 
     public Claims extractClaimPayload (String token) {

@@ -24,14 +24,12 @@ public class JwtFilter extends OncePerRequestFilter {
 
     private final JwtService jwtService;
     private final MainRepository mainRepository;
-    private final GrantedAuthorityRoleDto grantedAuthorityRoleDto;
 
     public JwtFilter(JwtService jwtService,
-                     MainRepository mainRepository,
-                     GrantedAuthorityRoleDto grantedAuthorityRoleDto) {
+                     MainRepository mainRepository
+    ) {
         this.jwtService = jwtService;
         this.mainRepository = mainRepository;
-        this.grantedAuthorityRoleDto = grantedAuthorityRoleDto;
     }
 
     @Override
@@ -46,32 +44,52 @@ public class JwtFilter extends OncePerRequestFilter {
                 .map(Cookie::getValue)
                 .orElse(null);
 
+        //Check exists token
+        System.out.println("token: " + token);
+
         if (token == null) {
-            throw new ServerErrors("server errors");
-        }
-        if (jwtService.isValidToken(token)) {
-            ArrayList<GrantedAuthorityRoleDto> authorityRoleList =
-                    new ArrayList<>();
+            filterChain.doFilter(request,response);
+            return;
+        } else {
+            try {
+                if (jwtService.isValidToken(token)) {
+                    ArrayList<GrantedAuthorityRoleDto> authorityRoleList =
+                            new ArrayList<>();
 
-            Claims claims = jwtService.extractClaimPayload(token);
-            if (claims != null) {
-                String id = claims.getId();
-                UserEntity user = mainRepository.getById(Long.parseLong(id));
+                    Claims claims = jwtService.extractClaimPayload(token);
+                    if (claims != null) {
+                        String id = claims.getSubject();
+                        UserEntity user = mainRepository.findById(Long.parseLong(id))
+                                .orElse(null);
+                        if (user == null) {
+                            filterChain.doFilter(request, response);
+                            return;
+                        }
+                        Roles role = user.getRole();
 
-                Roles role = user.getRole();
-                grantedAuthorityRoleDto.setRole(role.toString());
-                authorityRoleList.add(grantedAuthorityRoleDto);
+                        GrantedAuthorityRoleDto grantedAuthorityRoleDto =
+                                new GrantedAuthorityRoleDto(role.toString());
 
-                UsernamePasswordAuthenticationToken auth =
-                        new UsernamePasswordAuthenticationToken(
-                                user,
-                                null,
-                                authorityRoleList
-                        );
-                SecurityContextHolder.getContext().setAuthentication(auth);
+                        authorityRoleList.add(grantedAuthorityRoleDto);
+
+                        UsernamePasswordAuthenticationToken auth =
+                                new UsernamePasswordAuthenticationToken(
+                                        user,
+                                        null,
+                                        authorityRoleList
+                                );
+                        SecurityContextHolder.getContext().setAuthentication(auth);
+                    }
+                }
+            } catch (TokenIsNotValid e) {
+                System.out.println("token is not valid");
+            } catch (TokenExpired e) {
+                System.out.println("Token Expired");
+            } catch (NumberFormatException e) {
+                System.out.println("Number Format Exception");
             }
+            filterChain.doFilter(request, response);
         }
-        filterChain.doFilter(request,response);
     }
 
     private Optional<Cookie> cookieExtract (HttpServletRequest request, String name) {
@@ -83,7 +101,7 @@ public class JwtFilter extends OncePerRequestFilter {
                 }
             }
         }
-        return null;
+        return Optional.empty();
     }
 
 
