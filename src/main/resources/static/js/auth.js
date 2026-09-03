@@ -6,7 +6,48 @@ document.addEventListener("DOMContentLoaded", () => {
     bindRegisterForm();
 });
 
-function bindLoginForm() {}
+function bindLoginForm() {
+    const logForm = document.querySelector('#login-form');
+    logForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const data = new FormData(logForm);
+
+        const email = data.get("email");
+        const password = data.get("password");
+
+        if (!email || !password) {
+            console.error("email or password is null");
+        }
+        
+        const dataFromLogForm = {
+            email: email,
+            password: password
+        }
+
+        console.log(dataFromLogForm)
+
+        fetch("/auth/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                [getCsrfHeaderName()]: getCsrfToken(),
+            },
+            body: JSON.stringify(dataFromLogForm),
+        })
+        .then ((responce) => {
+            if (!responce.ok) {
+                throw new Error(`http request fail ${responce.status}`);
+            }
+        })
+        .then ((result) => {
+            console.log("log in is done")
+        })
+        .catch ((error) => {
+            console.log(error)
+        }) 
+    })
+}
 
 function bindRegisterForm() {
     const regForm = document.querySelector("#register-form");
@@ -41,7 +82,7 @@ function bindRegisterForm() {
             password: pswd,
         };
 
-        fetch("/RegUsers", {
+        fetch("/auth/reg", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -139,7 +180,7 @@ const verification = (email) => {
             code: code
         }
 
-        fetch("/RegUsers/verificationCode", {
+        fetch("/auth/reg/verification", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",

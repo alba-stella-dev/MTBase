@@ -5,6 +5,8 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="color-scheme" content="dark" />
         <meta name="theme-color" content="#1f242e" />
+        <meta name="_csrf" th:content="${_csrf.token}" />
+        <meta name="_csrf_header" th:content="${_csrf.headerName}" />
         <title>Вход — MTBase</title>
         <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
         <link rel="stylesheet" href="/css/main.css" />
@@ -71,7 +73,7 @@
                                 </div>
 
                                 <!--   name = password   -->
-                                <div class="input-wrap">
+                                <div class="input-wrap" >
                                     <input
                                         id="password"
                                         name="password"

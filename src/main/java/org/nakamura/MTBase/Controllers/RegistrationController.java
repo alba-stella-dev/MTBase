@@ -32,7 +32,7 @@ public class RegistrationController {
         this.jwtService = jwtService;
     }
 
-    @PostMapping("/RegUsers")
+    @PostMapping("/auth/reg")
     public ResponseEntity<?> getUsersData(@RequestBody UserModel userData) {
         UserDto user = registrationService.processRegistration(userData);
 
@@ -43,18 +43,15 @@ public class RegistrationController {
         String accessToken = jwtService.createAccessToken(user.getId(), user.getRole());
         String refreshToken = jwtService.createRefreshToken(user.getId(), user.getRole());
 
-        ResponseCookie cookieAccess = tokenForCookie(Duration.ofMinutes(15),accessToken, "accessToken");
-        ResponseCookie cookieRefresh = tokenForCookie(Duration.ofDays(1),refreshToken, "refreshToken");
-
-        System.out.println("access token: " + accessToken + "\n" +
-                           "refresh token: " + refreshToken);
+        ResponseCookie cookieAccess = tokenForCookie(Duration.ofMinutes(15), accessToken, "accessToken");
+        ResponseCookie cookieRefresh = tokenForCookie(Duration.ofDays(1), refreshToken, "refreshToken");
 
         return ResponseEntity.ok()
                 .header(HttpHeaders.SET_COOKIE, cookieAccess.toString(), cookieRefresh.toString())
                 .body(user);
     }
 
-    @PostMapping("/RegUsers/verificationCode")
+    @PostMapping("/auth/reg/verification")
     public ResponseEntity<?> getVerificationCode(@RequestBody VerificationDataModel data) {
         if (verificationService.verification(data)) {
             return ResponseEntity.ok("This user is verified");

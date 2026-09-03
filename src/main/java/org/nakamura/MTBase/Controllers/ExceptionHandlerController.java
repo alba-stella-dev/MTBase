@@ -31,6 +31,11 @@ public class ExceptionHandlerController {
 
     @ExceptionHandler(ServerErrors.class)
     public ResponseEntity<?> serverErrors (ServerErrors error) {
-        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Server Errors.");
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Server errors.");
+    }
+
+    @ExceptionHandler(IncorrectData.class)
+    public ResponseEntity<?> incorrectData (IncorrectData error) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Incorrect data");
     }
 }
